@@ -14,14 +14,23 @@
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="styles-upgrade.css" />
   <style>
-    .fleetpoint-portals{background:#f4f6f8;scroll-margin-top:90px}
-    .fleetpoint-portal-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-    .fleetpoint-portal-card{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:24px}
-    .fleetpoint-portal-card h3{font-size:21px;margin:0}
-    .fleetpoint-portal-card p{font-size:16px;line-height:1.5;margin:0 0 8px}
-    .fleetpoint-portal-card .btn{margin-top:auto;min-height:44px;text-align:center}
-    .fleetpoint-portal-card .btn:focus-visible{outline:3px solid #153450;outline-offset:3px}
-    @media(max-width:720px){.fleetpoint-portal-grid{grid-template-columns:1fr}.fleetpoint-portal-card .btn{width:100%}}
+    .fleetpoint-portals{background:#edf2f7;border-bottom:1px solid #d8e2ed;scroll-margin-top:88px;padding:18px 0}
+    .fleetpoint-portal-inner{display:grid;grid-template-columns:minmax(134px,.62fr) minmax(0,3fr);align-items:center;gap:16px}
+    .fleetpoint-portal-heading h2{font-size:20px;line-height:1.2;margin:0 0 3px;color:#10283c}
+    .fleetpoint-portal-heading p{font-size:14px;color:#425a70;margin:0}
+    .fleetpoint-portal-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;list-style:none;padding:0;margin:0}
+    .fleetpoint-portal-grid li{min-width:0}
+    .fleetpoint-portal-link{display:flex;height:100%;min-height:62px;min-width:0;box-sizing:border-box;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;border:1px solid #193b58;background:#10283c;color:#fff;text-decoration:none}
+    .fleetpoint-portal-link:hover{background:#204764;color:#fff;text-decoration:none}
+    .fleetpoint-portal-link:focus-visible{outline:3px solid #10283c;outline-offset:3px}
+    .fleetpoint-portal-icon,.fleetpoint-portal-arrow{flex:none;color:#ffcf59}
+    .fleetpoint-portal-arrow{margin-left:auto;font-size:18px;line-height:1}
+    .fleetpoint-portal-copy{display:grid;gap:2px;min-width:0}
+    .fleetpoint-portal-copy strong{font-size:17px;line-height:1.15}
+    .fleetpoint-portal-copy span{font-size:13px;line-height:1.26;color:#e1ebf4}
+    @media(max-width:850px){.fleetpoint-portals{padding:14px 0;scroll-margin-top:74px}.fleetpoint-portal-inner{grid-template-columns:1fr;gap:10px}.fleetpoint-portal-heading{display:flex;align-items:baseline;gap:8px 14px;flex-wrap:wrap}.fleetpoint-portal-heading h2{margin:0}}
+    @media(max-width:565px){.fleetpoint-portal-grid{gap:7px}.fleetpoint-portal-link{flex-direction:column;justify-content:center;gap:5px;padding:7px 2px;min-height:67px;text-align:center}.fleetpoint-portal-arrow,.fleetpoint-portal-copy span{display:none}.fleetpoint-portal-copy strong{font-size:14px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
   </style>
 </head>
 <body>
@@ -43,6 +52,38 @@
   </header>
 
   <main id="home">
+    <section id="portals" class="fleetpoint-portals" aria-labelledby="fleetpoint-portals-title">
+      <div class="container fleetpoint-portal-inner">
+        <div class="fleetpoint-portal-heading">
+          <h2 id="fleetpoint-portals-title">Client portals</h2>
+          <p>Sign in to your workspace.</p>
+        </div>
+        <ul class="fleetpoint-portal-grid">
+          <li>
+            <a class="fleetpoint-portal-link" href="https://portal.fleetpointafrica.co.za/" aria-label="Sign in to the Fleet Portal">
+              <svg class="fleetpoint-portal-icon" width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h12v11H3zM15 9h4l2 3v4h-6M7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm11 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/></svg>
+              <span class="fleetpoint-portal-copy"><strong>Fleet</strong><span>Vehicles, costs and compliance</span></span>
+              <span class="fleetpoint-portal-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a class="fleetpoint-portal-link" href="https://workshop.fleetpointafrica.co.za/client" aria-label="Sign in to the Workshop Portal">
+              <svg class="fleetpoint-portal-icon" width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6a5 5 0 0 0-6 6l-5.7 5.7a2.1 2.1 0 0 0 3 3L12 15a5 5 0 0 0 6-6l-3 3-3-3 3-3Z"/></svg>
+              <span class="fleetpoint-portal-copy"><strong>Workshop</strong><span>Job cards, repairs and status</span></span>
+              <span class="fleetpoint-portal-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a class="fleetpoint-portal-link" href="https://carwash.fleetpointafrica.co.za/client" aria-label="Sign in to the Car Wash Portal">
+              <svg class="fleetpoint-portal-icon" width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15h12M4 16l2-5h12l2 5v4H4v-4Zm2 4v2m12-2v2M12 2s2 2.5 2 4a2 2 0 0 1-4 0c0-1.5 2-4 2-4Z"/></svg>
+              <span class="fleetpoint-portal-copy"><strong>Car Wash</strong><span>Bookings, wash queue and receipts</span></span>
+              <span class="fleetpoint-portal-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-content">
@@ -190,33 +231,6 @@
         <div class="portal-actions">
           <a class="btn primary" href="https://portal.fleetpointafrica.co.za" target="_blank" rel="noopener">Client Login ↗</a>
           <a class="portal-secondary" href="#demo">Not a client? Request a demo</a>
-        </div>
-      </div>
-    </section>
-
-    <section id="portals" class="section fleetpoint-portals" aria-labelledby="fleetpoint-portals-title">
-      <div class="container">
-        <div class="platform-intro">
-          <p class="eyebrow">Fleetpoint Africa</p>
-          <h2 id="fleetpoint-portals-title">Choose your portal</h2>
-          <p class="section-intro">Three separate workspaces. Open the portal your team has access to.</p>
-        </div>
-        <div class="fleetpoint-portal-grid">
-          <article class="platform-feature fleetpoint-portal-card">
-            <h3>Fleet Portal</h3>
-            <p>Manage vehicles, fleet costs, compliance and reports.</p>
-            <a class="btn primary" href="https://portal.fleetpointafrica.co.za/">Open Fleet Portal</a>
-          </article>
-          <article class="platform-feature fleetpoint-portal-card">
-            <h3>Workshop Portal</h3>
-            <p>Book vehicles in and out, manage job cards and track repairs.</p>
-            <a class="btn primary" href="https://workshop.fleetpointafrica.co.za/client">Open Workshop Portal</a>
-          </article>
-          <article class="platform-feature fleetpoint-portal-card">
-            <h3>Car Wash Portal</h3>
-            <p>Book in vehicles, track wash status and record daily takings.</p>
-            <a class="btn primary" href="https://carwash.fleetpointafrica.co.za/client">Open Car Wash Portal</a>
-          </article>
         </div>
       </div>
     </section>
