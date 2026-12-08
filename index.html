@@ -13,6 +13,16 @@
   <link rel="icon" type="image/png" href="fleetpoint-logo.PNG" />
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="styles-upgrade.css" />
+  <style>
+    .fleetpoint-portals{background:#f4f6f8;scroll-margin-top:90px}
+    .fleetpoint-portal-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+    .fleetpoint-portal-card{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:24px}
+    .fleetpoint-portal-card h3{font-size:21px;margin:0}
+    .fleetpoint-portal-card p{font-size:16px;line-height:1.5;margin:0 0 8px}
+    .fleetpoint-portal-card .btn{margin-top:auto;min-height:44px;text-align:center}
+    .fleetpoint-portal-card .btn:focus-visible{outline:3px solid #153450;outline-offset:3px}
+    @media(max-width:720px){.fleetpoint-portal-grid{grid-template-columns:1fr}.fleetpoint-portal-card .btn{width:100%}}
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -26,7 +36,7 @@
         <a href="#services">Consultancy</a>
         <a href="#industries">Industries</a>
         <a href="#contact">Contact</a>
-        <a class="nav-cta portal-cta" href="https://portal.fleetpointafrica.co.za">Client Portal ↗</a>
+        <a class="nav-cta portal-cta" href="#portals">Portals</a>
         <a class="nav-cta" href="#contact">Request Assessment</a>
       </div>
     </nav>
@@ -180,6 +190,33 @@
         <div class="portal-actions">
           <a class="btn primary" href="https://portal.fleetpointafrica.co.za" target="_blank" rel="noopener">Client Login ↗</a>
           <a class="portal-secondary" href="#demo">Not a client? Request a demo</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="portals" class="section fleetpoint-portals" aria-labelledby="fleetpoint-portals-title">
+      <div class="container">
+        <div class="platform-intro">
+          <p class="eyebrow">Fleetpoint Africa</p>
+          <h2 id="fleetpoint-portals-title">Choose your portal</h2>
+          <p class="section-intro">Three separate workspaces. Open the portal your team has access to.</p>
+        </div>
+        <div class="fleetpoint-portal-grid">
+          <article class="platform-feature fleetpoint-portal-card">
+            <h3>Fleet Portal</h3>
+            <p>Manage vehicles, fleet costs, compliance and reports.</p>
+            <a class="btn primary" href="https://portal.fleetpointafrica.co.za/">Open Fleet Portal</a>
+          </article>
+          <article class="platform-feature fleetpoint-portal-card">
+            <h3>Workshop Portal</h3>
+            <p>Book vehicles in and out, manage job cards and track repairs.</p>
+            <a class="btn primary" href="https://workshop.fleetpointafrica.co.za/client">Open Workshop Portal</a>
+          </article>
+          <article class="platform-feature fleetpoint-portal-card">
+            <h3>Car Wash Portal</h3>
+            <p>Book in vehicles, track wash status and record daily takings.</p>
+            <a class="btn primary" href="https://carwash.fleetpointafrica.co.za/client">Open Car Wash Portal</a>
+          </article>
         </div>
       </div>
     </section>
@@ -465,7 +502,7 @@
         <a href="#health-check">Free Health Check</a>
         <a href="#tools">Cost & KPI Tools</a>
         <a href="#contact">Contact</a>
-        <a href="https://portal.fleetpointafrica.co.za">Client Portal</a>
+        <a href="#portals">Portals</a>
         <a href="#home">Back to Top</a>
       </div>
     </div>
